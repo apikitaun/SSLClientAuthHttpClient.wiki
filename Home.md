@@ -191,6 +191,7 @@ The source code is the following one:
 
 `{`
 
+
 `return await InvokePost(baseAddress, relativeUri, JsonConvert.SerializeObject(content));`
 
 `}`
@@ -225,19 +226,25 @@ The source code is the following one:
 If you are developing an MVC or MVC Api application, you must open Startup.cs file and write the following code in Configuration method:
 
 `public partial class Startup`
+
 `{`
+
 `public void Configuration(IAppBuilder app)`
+
 `{`
+
 `CustomHttpClient.SetServerCertificateValidation("CN=SSL-CERTIFICATE-SUBJECTNAME",@"client.cer");`
+
 `ConfigureAuth(app);`
+
 `}`
 
 You must call static method CustomHttpClient.SerServerCertificateValidation one time in your application. If you are developing a console application you can call such method at the begining of the Main function in Program.cs
 
 The parameters for SetServerCertificateValidation are the followings:
 
-1. SSLCertificateSubjectName: _Certificate SubjectName of the SSL Certificate used for implements https in your server. This certificate is imported from _Machine Certificate Store
-2. clientCertificatePath: Path to _.CER certificate _used by the client app to authenticate against the server
+1. _SSLCertificateSubjectName_: Certificate SubjectName of the SSL Certificate used for implements https in your server. This certificate is imported from _Machine Certificate Store_
+2. _clientCertificatePath_: Path to _.CER certificate _used by the client app to authenticate against the server
 
 ## 2. Use HttpClient instance
 To use HttpClient in your code you must:
